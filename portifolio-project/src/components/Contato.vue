@@ -63,7 +63,6 @@
 
     <footer class="container rodape">
       <p>Ryan Victor, {{ ano }}</p>
-      <p>Feito com Vue e um vidro que entorta de verdade.</p>
     </footer>
 
     <Transition name="aviso">
