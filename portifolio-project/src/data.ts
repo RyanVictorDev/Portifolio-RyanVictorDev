@@ -13,7 +13,7 @@ export interface Destaque {
   stack: string[]
   imagem: string
   alt: string
-  codigo: string
+  codigo?: string
   cor: string
 }
 
@@ -30,7 +30,6 @@ export const destaques: Destaque[] = [
     stack: ['Ruby on Rails', 'PostgreSQL', 'Next.js', 'React', 'Tailwind CSS', 'Docker'],
     imagem: '/projetos/marcaink_home.webp',
     alt: 'Página inicial do MarcaInk com o painel do dia mostrando seis sessões marcadas',
-    codigo: 'https://github.com/RyanVictorDev/MarcaInk',
     cor: '#f5a524',
   },
   {
@@ -69,7 +68,7 @@ export interface Projeto {
   nome: string
   resumo: string
   stack: string[]
-  codigo: string
+  codigo?: string
 }
 
 export const outros: Projeto[] = [
@@ -77,7 +76,6 @@ export const outros: Projeto[] = [
     nome: 'Véspera',
     resumo: 'Pós-venda para quem instala e faz manutenção: a oficina abre o dia e vê quem contatar, por quê e quanto isso pode render.',
     stack: ['Rails', 'Next.js', 'RSpec', 'Playwright'],
-    codigo: 'https://github.com/RyanVictorDev/Vespera',
   },
   {
     nome: 'Meu Bolso',
@@ -101,7 +99,6 @@ export const outros: Projeto[] = [
     nome: 'AI Lead CRM',
     resumo: 'CRM para não perder lead do WhatsApp: pipeline de vendas, follow-ups e sugestões de resposta com IA. Em construção.',
     stack: ['Vue', 'Quasar', 'Spring Boot'],
-    codigo: 'https://github.com/RyanVictorDev/AI-Lead-Conversion-SaaS-CRM',
   },
 ]
 

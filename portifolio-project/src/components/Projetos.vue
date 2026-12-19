@@ -9,7 +9,6 @@
       </h2>
       <p class="secao-intro">
         Produtos que planejei, desenhei e coloquei de pé, do banco de dados à última animação.
-        O código de todos está aberto no GitHub.
       </p>
 
       <article
@@ -19,12 +18,13 @@
         :class="{ invertido: i % 2 === 1 }"
         :style="{ '--cor': p.cor }"
       >
-        <a
+        <component
+          :is="p.codigo ? 'a' : 'div'"
           class="moldura"
           :href="p.codigo"
-          target="_blank"
-          rel="noopener"
-          :aria-label="`Código do ${p.nome} no GitHub`"
+          :target="p.codigo ? '_blank' : undefined"
+          :rel="p.codigo ? 'noopener' : undefined"
+          :aria-label="p.codigo ? `Código do ${p.nome} no GitHub` : undefined"
         >
           <img
             :src="p.imagem"
@@ -34,7 +34,7 @@
             loading="lazy"
             decoding="async"
           >
-        </a>
+        </component>
 
         <div class="info">
           <h3>{{ p.nome }}</h3>
@@ -53,6 +53,7 @@
             <span class="sr-only">Tecnologias: </span>{{ p.stack.join(', ') }}
           </p>
           <a
+            v-if="p.codigo"
             class="botao botao-vazado codigo"
             :href="p.codigo"
             target="_blank"
@@ -75,20 +76,23 @@
           v-for="p in outros"
           :key="p.nome"
         >
-          <a
+          <component
+            :is="p.codigo ? 'a' : 'div'"
+            class="o-linha"
             :href="p.codigo"
-            target="_blank"
-            rel="noopener"
+            :target="p.codigo ? '_blank' : undefined"
+            :rel="p.codigo ? 'noopener' : undefined"
           >
             <span class="o-nome">{{ p.nome }}</span>
             <span class="o-resumo">{{ p.resumo }}</span>
             <span class="o-stack">{{ p.stack.join(', ') }}</span>
             <Icone
+              v-if="p.codigo"
               class="o-icone"
               nome="github"
               :tamanho="18"
             />
-          </a>
+          </component>
         </li>
       </ul>
     </div>
@@ -148,11 +152,11 @@ import { destaques, outros } from '@/data'
   box-shadow: 0 30px 60px -30px var(--sombra);
 }
 
-.moldura:hover {
+a.moldura:hover {
   transform: translateY(-4px);
 }
 
-.moldura:hover::before {
+a.moldura:hover::before {
   opacity: 0.36;
 }
 
@@ -220,7 +224,7 @@ import { destaques, outros } from '@/data'
   border-bottom: 1px solid var(--linha);
 }
 
-.outros a {
+.o-linha {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) 220px 24px;
   gap: 24px;
@@ -230,7 +234,7 @@ import { destaques, outros } from '@/data'
   transition: background-color 0.2s ease, padding 0.25s ease;
 }
 
-.outros a:hover {
+a.o-linha:hover {
   background: rgb(255 255 255 / 0.025);
   padding-left: 14px;
 }
@@ -255,7 +259,7 @@ import { destaques, outros } from '@/data'
   color: var(--nevoa);
 }
 
-.outros a:hover .o-icone {
+a.o-linha:hover .o-icone {
   color: var(--texto);
 }
 
@@ -269,7 +273,7 @@ import { destaques, outros } from '@/data'
     order: 0;
   }
 
-  .outros a {
+  .o-linha {
     grid-template-columns: minmax(0, 1fr) 24px;
     gap: 6px 16px;
   }
