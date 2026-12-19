@@ -1,13 +1,8 @@
-
-// Plugins
-import { registerPlugins } from '@/plugins'
-
-import App from './App.vue'
-
 import { createApp } from 'vue'
+import App from './App.vue'
+import { liquid } from './lib/liquidGlass'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource-variable/instrument-sans'
+import './styles/base.css'
 
-const app = createApp(App)
-
-registerPlugins(app)
-
-app.mount('#app')
+createApp(App).directive('liquid', liquid).mount('#app')

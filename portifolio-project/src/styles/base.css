@@ -1,0 +1,187 @@
+:root {
+  --noite: #0f0b1e;
+  --ameixa: #1a1430;
+  --linha: #2d2547;
+  --texto: #f2eefa;
+  --nevoa: #a49dbf;
+  --lilas: #c3a6ff;
+  --ambar: #f6c36a;
+  --sombra: rgb(4 2 12 / 0.7);
+
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --corpo: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --largura: 1200px;
+  --margem: clamp(20px, 5vw, 56px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--noite);
+  color: var(--texto);
+  font-family: var(--corpo);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lilas);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--lilas);
+  color: var(--noite);
+}
+
+.container {
+  width: min(var(--largura), 100% - 2 * var(--margem));
+  margin-inline: auto;
+}
+
+.secao {
+  padding-block: clamp(88px, 12vw, 160px);
+}
+
+.secao-titulo {
+  font-size: clamp(44px, 7vw, 88px);
+  font-variation-settings: 'opsz' 96;
+}
+
+.secao-intro {
+  margin-top: 18px;
+  max-width: 52ch;
+  color: var(--nevoa);
+  font-size: 19px;
+}
+
+/* Botões: afundam um pouco no toque */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: 600 16px/1 var(--corpo);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao-cheio {
+  background: var(--texto);
+  color: var(--noite);
+}
+
+.botao-cheio:hover {
+  background: #fff;
+}
+
+.botao-vazado {
+  border-color: var(--linha);
+  color: var(--texto);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.botao-vazado:hover {
+  border-color: var(--nevoa);
+}
+
+/* Vidro. Sem `url()` no backdrop-filter fica fosco; com ele, a borda refrata. */
+.liquid {
+  --glass-tint: color-mix(in srgb, var(--ameixa) 52%, transparent);
+  --glass-rim-hi: rgb(255 255 255 / 0.5);
+  --glass-rim-lo: rgb(255 255 255 / 0.05);
+  --glass-sheen: rgb(255 255 255 / 0.09);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 18% 0%, var(--glass-sheen), transparent 55%) padding-box,
+    linear-gradient(var(--glass-tint), var(--glass-tint)) padding-box,
+    linear-gradient(140deg, var(--glass-rim-hi), var(--glass-rim-lo) 32%, var(--glass-rim-lo) 68%,
+      color-mix(in srgb, var(--glass-rim-hi) 55%, transparent)) border-box;
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.18),
+    inset 0 -8px 16px -12px rgb(255 255 255 / 0.12),
+    0 24px 48px -24px var(--sombra);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+}
+
+.liquid[data-liquid='on'] {
+  --glass-tint: color-mix(in srgb, var(--ameixa) 26%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid {
+    --glass-tint: var(--ameixa);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
